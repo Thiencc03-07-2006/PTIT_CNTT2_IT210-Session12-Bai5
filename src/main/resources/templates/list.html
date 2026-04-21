@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Title</title>
+    </head>
+    <body>
+        <h2 th:text="${hospitalName}"></h2>
+        <form action="/med-manager/doctors/search" method="get">
+            <input type="text" name="phone" th:value="${keyword}" />
+            <button type="submit">Search</button>
+        </form>
+        <a href="/med-manager/doctors">Reset</a>
+        <a href="/med-manager/doctors/add">Add Doctor</a>
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Avatar</th>
+            </tr>
+            <tr th:each="d : ${doctors}">
+                <td th:text="${d.id}"></td>
+                <td th:text="${d.name}"></td>
+                <td th:text="${d.phone}"></td>
+                <td>
+                    <img th:src="@{'/images/' + ${d.avatar}}" width="80"/>
+                </td>
+            </tr>
+        </table>
+    </body>
+</html>
